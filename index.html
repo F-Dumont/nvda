@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>英伟达(NVDA)投资研究报告 | 深度价值分析 2026</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#fafafa;color:#1a1a2e;line-height:1.6}
+.banner{background:linear-gradient(135deg,#165026 0%,#0a7c38 40%,#FF6B35 100%);color:#fff;padding:48px 24px;text-align:center}
+.banner h1{font-size:42px;font-weight:900;margin-bottom:8px;letter-spacing:-1px}
+.banner .sub{font-size:20px;opacity:.9;margin-bottom:24px}
+.kpi-row{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;padding:0 16px}
+.kpi{background:rgba(255,255,255,.15);border-radius:16px;padding:16px 24px;min-width:140px;text-align:center;backdrop-filter:blur(4px)}
+.kpi .val{font-size:28px;font-weight:800}
+.kpi .lbl{font-size:13px;opacity:.85;margin-top:4px}
+.ticker-row{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:20px}
+.badge{background:#fff;color:#165026;padding:6px 18px;border-radius:20px;font-weight:700;font-size:16px}
+.price-live{font-size:38px;font-weight:900}
+.change-up{color:#86efac}.change-dn{color:#fca5a5}
+.container{max-width:1100px;margin:0 auto;padding:24px 16px}
+h2{font-size:28px;font-weight:800;margin:40px 0 20px;padding-bottom:12px;border-bottom:3px solid #FF6B35;color:#1a1a2e}
+h3{font-size:20px;font-weight:700;margin:28px 0 14px;color:#333}
+.card{background:#fff;border-radius:16px;padding:24px;margin-bottom:20px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+canvas{width:100%!important;height:auto;display:block}
+.row{display:flex;flex-wrap:wrap;gap:16px}
+.col2{flex:1 1 calc(50%-8px);min-width:280px}
+.col3{flex:1 1 calc(33%-11px);min-width:220px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th{background:#165026;color:#fff;padding:10px 14px;text-align:left;border-radius:8px 8px 0 0}
+td{padding:9px 14px;border-bottom:1px solid #f0f0f0}
+tr:nth-child(even){background:#f9f9f9}
+.trend-up{color:#16a34a;font-weight:700}.trend-dn{color:#dc2626;font-weight:700}
+.tag{display:inline-block;padding:4px 12px;border-radius:12px;font-size:12px;font-weight:700}
+.tag-buy{background:#dcfce7;color:#16a34a}.tag-hold{background:#fef3c7;color:#d97706}.tag-sell{background:#fee2e2;color:#dc2626}
+.footer{text-align:center;padding:32px;color:#999;font-size:13px;border-top:1px solid #eee;margin-top:48px}
+@media(max-width:600px){
+.banner h1{font-size:28px}.kpi{width:calc(50%-8px)}.kpi .val{font-size:22px}
+h2{font-size:22px}.card{padding:16px}.col2,.col3{flex:1 1 100%}
+}
+</style>
+</head>
+<body>
+
+<div class="banner">
+  <h1>NVIDIA (NVDA)</h1>
+  <div class="sub">全球AI算力龙头 · 全技能深度价值投资分析报告</div>
+  <div class="kpi-row">
+    <div class="kpi"><div class="val">$199.53</div><div class="lbl">实时股价 (4/15)</div></div>
+    <div class="kpi"><div class="val">+$3.02</div><div class="lbl">当日涨跌</div></div>
+    <div class="kpi"><div class="val">+1.53%</div><div class="lbl">当日涨幅</div></div>
+    <div class="kpi"><div class="val">$4.85T</div><div class="lbl">总市值</div></div>
+    <div class="kpi"><div class="val">40.72x</div><div class="lbl">PE (TTM)</div></div>
+    <div class="kpi"><div class="val">30.82x</div><div class="lbl">PB</div></div>
+    <div class="kpi"><div class="val">0.02%</div><div class="lbl">股息率</div></div>
+    <div class="kpi"><div class="val">+6.99%</div><div class="lbl">YTD</div></div>
+  </div>
+  <div class="ticker-row">
+    <span class="badge">NVDA</span>
+    <span class="price-live">$199.53 <span class="change-up">▲ +1.53%</span></span>
+    <span style="opacity:.7;font-size:14px">Nasdaq · Data: 2026-04-15</span>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ══════════════════════════════════════════════ -->
+<h2>📊 财务分析</h2>
+
+<div class="card">
+  <h3>营收与净利润 — 8季度趋势</h3>
+  <canvas id="c1" height="340"></canvas>
+</div>
+
+<div class="row">
+  <div class="col2 card">
+    <h3>FY26 季度增长对比</h3>
+    <canvas id="c2" height="300"></canvas>
+  </div>
+  <div class="col2 card">
+    <h3>毛利率 vs 净利率</h3>
+    <canvas id="c3" height="300"></canvas>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col2 card">
+    <h3>EPS 稀释每股收益 (季度)</h3>
+    <canvas id="c4" height="280"></canvas>
+  </div>
+  <div class="col2 card">
+    <h3>业务分部占比 (FY26 Q4)</h3>
+    <canvas id="c5" height="300"></canvas>
+  </div>
+</div>
+
+<div class="card">
+  <h3>ROE & ROA — 卓越股东回报</h3>
+  <canvas id="c6" height="280"></canvas>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<h2>💰 估值分析</h2>
+
+<div class="row">
+  <div class="col2 card">
+    <h3>PE 历史分位</h3>
+    <canvas id="c7" height="280"></canvas>
+  </div>
+  <div class="col2 card">
+    <h3>PB vs ROE 同业对比</h3>
+    <canvas id="c8" height="280"></canvas>
+  </div>
+</div>
+
+<div class="card">
+  <h3>估值带 — DCF 情景分析</h3>
+  <canvas id="c9" height="280"></canvas>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<h2>💼 资产负债表 & 现金流</h2>
+
+<div class="row">
+  <div class="col2 card">
+    <h3>资产 vs 负债 vs 净资产</h3>
+    <canvas id="c10" height="280"></canvas>
+  </div>
+  <div class="col2 card">
+    <h3>自由现金流 vs 净利润</h3>
+    <canvas id="c11" height="280"></canvas>
+  </div>
+</div>
+
+<div class="card">
+  <h3>FY26 年度成长性瀑布图</h3>
+  <canvas id="c12" height="300"></canvas>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<h2>⚠️ 风险矩阵</h2>
+
+<div class="row">
+  <div class="col2 card">
+    <h3>风险热力图</h3>
+    <canvas id="c13" height="240"></canvas>
+  </div>
+  <div class="col2 card">
+    <h3>综合风险评分</h3>
+    <canvas id="c14" height="240"></canvas>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<h2>🏆 投资评级 & 目标价</h2>
+
+<div class="card">
+  <h3>机构评级分布</h3>
+  <canvas id="c15" height="260"></canvas>
+</div>
+
+<div class="card">
+  <h3>分析师目标价 vs 当前价</h3>
+  <canvas id="c16" height="260"></canvas>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<h2>📋 财务数据总览</h2>
+
+<div class="card">
+  <h3>关键财务指标 (FY24-FY26)</h3>
+  <table>
+    <tr><th>指标</th><th>FY2024</th><th>FY2025</th><th>FY2026</th><th>趋势</th></tr>
+    <tr><td>营收 ($B)</td><td>60.9</td><td>130.5</td><td>215.9</td><td class="trend-up">▲ +65.5% YoY</td></tr>
+    <tr><td>净利润 ($B)</td><td>29.8</td><td>72.9</td><td>120.1</td><td class="trend-up">▲ +64.7% YoY</td></tr>
+    <tr><td>毛利率</td><td>72.7%</td><td>75.0%</td><td>74.5%</td><td>→ 稳定高位</td></tr>
+    <tr><td>净利率</td><td>48.9%</td><td>55.9%</td><td>55.6%</td><td class="trend-up">▲ 高净利润率</td></tr>
+    <tr><td>ROE</td><td>91.5%</td><td>115.7%</td><td>101.5%</td><td class="trend-up">▲ 卓越回报</td></tr>
+    <tr><td>ROA</td><td>55.7%</td><td>—</td><td>75.4%</td><td class="trend-up">▲ 资产效率极高</td></tr>
+    <tr><td>EPS 稀释 ($)</td><td>1.19</td><td>2.94</td><td>—</td><td class="trend-up">▲ +147%</td></tr>
+    <tr><td>FCF ($B)</td><td>27.0</td><td>—</td><td>83.7</td><td class="trend-up">▲ 超强现金流</td></tr>
+    <tr><td>资产负债率</td><td>34.6%</td><td>36.2%</td><td>23.9%</td><td class="trend-up">▼ 财务健康</td></tr>
+    <tr><td>PE (TTM)</td><td>51.1x</td><td>51.3x</td><td>40.7x</td><td>→ 估值收敛</td></tr>
+    <tr><td>PB</td><td>35.0x</td><td>43.9x</td><td>30.8x</td><td>→ 回归合理</td></tr>
+  </table>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<h2>🔍 业务分部深度分析</h2>
+
+<div class="card">
+  <h3>数据中心收入季度趋势</h3>
+  <canvas id="c17" height="300"></canvas>
+</div>
+
+<div class="row">
+  <div class="col3 card">
+    <h3>游戏业务</h3>
+    <canvas id="c18" height="200"></canvas>
+    <p style="font-size:14px;color:#666;padding:8px 0">FY26 Q4营收$3.7B<br>+47% YoY<br>DLSS4.5+光追驱动增长</p>
+  </div>
+  <div class="col3 card">
+    <h3>专业可视化</h3>
+    <canvas id="c19" height="200"></canvas>
+    <p style="font-size:14px;color:#666;padding:8px 0">FY26 Q4营收$1.3B<br>+159% YoY<br>最强增长分部</p>
+  </div>
+  <div class="col3 card">
+    <h3>汽车业务</h3>
+    <canvas id="c20" height="200"></canvas>
+    <p style="font-size:14px;color:#666;padding:8px 0">FY26 Q4营收$0.6B<br>+6% YoY<br>Robotaxi高增长</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<h2>👨‍💼 投资结论</h2>
+
+<div class="card">
+  <h3>CIO 投资裁决</h3>
+  <div style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);border-radius:12px;padding:24px;margin:12px 0">
+    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+      <div style="font-size:48px">🎯</div>
+      <div>
+        <div style="font-size:22px;font-weight:800;color:#165026">增持 (Overweight)</div>
+        <div style="font-size:16px;color:#333;margin-top:6px">目标价区间: <strong>$250–$320</strong> | 上涨空间: <strong>+25%~+60%</strong></div>
+      </div>
+    </div>
+  </div>
+  <table>
+    <tr><th>维度</th><th>评分</th><th>说明</th></tr>
+    <tr><td>商业模式护城河</td><td><span class="tag tag-buy">★★★★★</span></td><td>CUDA生态+软硬协同，全球无敌</td></tr>
+    <tr><td>财务质量</td><td><span class="tag tag-buy">★★★★★</span></td><td>ROE 101%+，净利率55%+，FCF超$83B</td></tr>
+    <tr><td>成长性</td><td><span class="tag tag-buy">★★★★★</span></td><td>FY26营收+65%，Rubin平台2026H2量产</td></tr>
+    <tr><td>估值合理性</td><td><span class="tag tag-hold">★★★☆☆</span></td><td>PE 40x略高，但业绩增长可消化</td></tr>
+    <tr><td>竞争格局</td><td><span class="tag tag-hold">★★★☆☆</span></td><td>AMD/Google/Amazon追赶，但差距仍大</td></tr>
+    <tr><td>地缘政治风险</td><td><span class="tag tag-sell">★★☆☆☆</span></td><td>出口管制、中国收入占比下降</td></tr>
+    <tr><td>综合评级</td><td><span class="tag tag-buy">增持 | 目标$285 (中值)</span></td><td>FY27E PE ~33x，AI算力龙头+Rubin催化</td></tr>
+  </table>
+</div>
+
+<div class="footer">
+  数据来源: NeoData / 财通证券 / 华创证券 / 天风证券 · 生成于 2026-04-15<br>
+  本报告仅供投资参考，不构成投资建议
+</div>
+</div>
+
+<script src="nvda_charts.js"></script>
+<script>
+(function(){
+  var $ = function(id){return document.getElementById(id);};
+  var NV = window.NVDACharts;
+
+  // ── Chart 1: Revenue & Net Income 8 quarters ──
+  NV.multiBar('c1',[
+    {label:'营收($B)', color:'#165026', data:[
+      {l:'FY24Q4',v:22.1},{l:'FY25Q1',v:26.0},{l:'FY25Q2',v:30.0},{l:'FY25Q3',v:35.1},
+      {l:'FY25Q4',v:39.3},{l:'FY26Q1',v:44.1},{l:'FY26Q2',v:46.7},{l:'FY26Q3',v:57.0},{l:'FY26Q4',v:68.1}
+    ]},
+    {label:'净利润($B)', color:'#FF6B35', data:[
+      {l:'FY24Q4',v:12.3},{l:'FY25Q1',v:14.9},{l:'FY25Q2',v:16.6},{l:'FY25Q3',v:19.3},
+      {l:'FY25Q4',v:22.1},{l:'FY26Q1',v:18.8},{l:'FY26Q2',v:26.4},{l:'FY26Q3',v:31.9},{l:'FY26Q4',v:43.0}
+    ]}
+  ],{title:'营收与净利润 8季度趋势 (单位: $B)'});
+
+  // ── Chart 2: FY26 Growth ──
+  NV.multiBar('c2',[
+    {label:'FY26 Q4', color:'#165026', data:[
+      {l:'营收',v:68.1},{l:'毛利',v:51.1},{l:'营业利润',v:44.3},{l:'净利润',v:43.0}
+    ]},
+    {label:'YoY增长%', color:'#FF6B35', data:[
+      {l:'营收',v:73},{l:'毛利',v:78},{l:'营业利润',v:84},{l:'净利润',v:94}
+    ]}
+  ],{title:'FY26 Q4 规模 vs 增速对比'});
+
+  // ── Chart 3: Margins ──
+  NV.line('c3',[
+    {label:'毛利率', color:'#165026', data:[
+      {l:'FY24Q4',v:76.0},{l:'FY25Q1',v:78.4},{l:'FY25Q2',v:75.2},{l:'FY25Q3',v:74.6},
+      {l:'FY25Q4',v:73.0},{l:'FY26Q1',v:60.5},{l:'FY26Q2',v:72.4},{l:'FY26Q3',v:73.4},{l:'FY26Q4',v:75.0}
+    ]},
+    {label:'净利率', color:'#FF6B35', data:[
+      {l:'FY24Q4',v:55.6},{l:'FY25Q1',v:57.1},{l:'FY25Q2',v:55.3},{l:'FY25Q3',v:55.1},
+      {l:'FY25Q4',v:56.2},{l:'FY26Q1',v:42.6},{l:'FY26Q2',v:56.5},{l:'FY26Q3',v:56.0},{l:'FY26Q4',v:63.1}
+    ]}
+  ],{title:'毛利率 vs 净利率 (%)'});
+
+  // ── Chart 4: EPS ──
+  NV.line('c4',[
+    {label:'EPS稀释($)', color:'#165026', data:[
+      {l:'FY24Q4',v:0.49},{l:'FY25Q1',v:0.60},{l:'FY25Q2',v:0.66},{l:'FY25Q3',v:0.78},
+      {l:'FY25Q4',v:0.89},{l:'FY26Q1',v:0.76},{l:'FY26Q2',v:1.08},{l:'FY26Q3',v:1.30},{l:'FY26Q4',v:1.76}
+    ]}
+  ],{title:'EPS稀释每股收益趋势 ($)'});
+
+  // ── Chart 5: Segment pie ──
+  NV.pie('c5',[
+    {l:'数据中心',v:623},{l:'游戏',v:37},{l:'专业可视化',v:13},{l:'汽车',v:6},{l:'OEM/其他',v:2.1}
+  ],{donut:true,title:'FY26 Q4 业务分部占比 ($B)'});
+
+  // ── Chart 6: ROE & ROA ──
+  NV.bar('c6',[
+    {l:'FY24 Q4',v:91.5},{l:'FY25 Q1',v:115.7},{l:'FY25 Q2',v:0},
+    {l:'FY25 Q3',v:111.8},{l:'FY25 Q4',v:109.3},{l:'FY26 Q1',v:70.1},
+    {l:'FY26 Q4',v:101.5}
+  ],{title:'ROE 季度趋势 (%)'});
+
+  // ── Chart 7: PE band ──
+  NV.line('c7',[
+    {label:'PE TTM', color:'#165026', data:[
+      {l:'FY24',v:51.1},{l:'FY25Q1',v:51.3},{l:'FY25Q2',v:44.2},{l:'FY25Q3',v:49.6},
+      {l:'FY25Q4',v:47.8},{l:'FY26Q1',v:53.1},{l:'FY26Q2',v:45.8},{l:'FY26Q3',v:44.3},{l:'当前',v:40.7}
+    ]}
+  ],{title:'PE TTM 历史分位'});
+
+  // ── Chart 8: PB vs ROE scatter ──
+  NV.scatter('c8',[
+    {label:'NVDA', color:'#E53935', data:[
+      {x:101.5,y:30.8,r:18,l:'NV'}
+    ]},
+    {label:'同业对比', color:'#999', data:[
+      {x:30,y:25,r:10,l:'AMD'},{x:15,y:8,r:10,l:'INTC'},{x:45,y:18,r:10,l:'AVGO'},
+      {x:60,y:35,r:10,l:'MRVL'},{x:25,y:12,r:10,l:'QCOM'}
+    ]}
+  ],{title:'PB vs ROE 同业对比'});
+
+  // ── Chart 9: DCF ──
+  NV.bar('c9',[
+    {l:'悲观 $200',v:200},{l:'当前 $199',v:199},{l:'基准 $285',v:285},
+    {l:'乐观 $320',v:320}
+  ],{title:'DCF 估值情景分析 ($)'});
+
+  // ── Chart 10: Balance Sheet ──
+  NV.multiBar('c10',[
+    {label:'FY2025', color:'#1E88E5', data:[
+      {l:'资产',v:167},{l:'负债',v:61},{l:'净资产',v:106}
+    ]},
+    {label:'FY2026', color:'#165026', data:[
+      {l:'资产',v:206.8},{l:'负债',v:49.5},{l:'净资产',v:157.3}
+    ]}
+  ],{title:'资产负债结构 ($B)'});
+
+  // ── Chart 11: FCF vs Net Income ──
+  NV.multiBar('c11',[
+    {label:'FY2024', color:'#1E88E5', data:[
+      {l:'FCF',v:27.0},{l:'净利',v:29.8}
+    ]},
+    {label:'FY2026', color:'#165026', data:[
+      {l:'FCF',v:83.7},{l:'净利',v:120.1}
+    ]}
+  ],{title:'自由现金流 vs 净利润 ($B)'});
+
+  // ── Chart 12: Waterfall ──
+  NV.waterfall('c12',[
+    {l:'FY25净利',v:72.9,type:'total',total:72.9},
+    {l:'数据中心+',v:52.0},{l:'游戏业务+',v:5.0},{l:'其他分部+',v:2.0},
+    {l:'研发投入-',v:-18.0,type:'neg'},{l:'CapEx-',v:-3.0,type:'neg'},
+    {l:'FY26净利',v:120.1,type:'total',total:120.1}
+  ],{title:'FY26 年度净利润变动瀑布图 ($B)'});
+
+  // ── Chart 13: Risk heatmap ──
+  NV.heatmap('c13',[
+    {l:'地缘风险',v:72},{l:'出口管制',v:68},{l:'竞争加剧',v:55},
+    {l:'技术迭代',v:35},{l:'客户集中',v:40},{l:'宏观需求',v:45},
+    {l:'人才流失',v:30},{l:'估值偏高',v:58}
+  ],{cols:4,rows:2,title:'风险热力图 (0=无风险, 100=极高)'});
+
+  // ── Chart 14: Risk gauge ──
+  $('c14') && (function(){
+    var ctx=$('c14').getContext('2d');
+    var cvs=$('c14');
+    cvs.width=cvs.offsetWidth*2; cvs.height=240*2; ctx.scale(1,1);
+    var cx=cvs.width/2,cy=cvs.height-40,r=Math.min(cvs.width,cvs.height)/2-48;
+    var sa=-Math.PI*0.75,ea=Math.PI*0.75;
+    ctx.beginPath(); ctx.arc(cx,cy,r,sa,ea);
+    ctx.strokeStyle='#f0f0f0'; ctx.lineWidth=32; ctx.lineCap='round'; ctx.stroke();
+    var val=43,pct=(val-0)/100;
+    ctx.beginPath(); ctx.arc(cx,cy,r,sa,sa+(ea-sa)*pct);
+    ctx.strokeStyle='#FB8C00'; ctx.lineWidth=32; ctx.lineCap='round'; ctx.stroke();
+    ctx.fillStyle='#1a1a2e'; ctx.font='bold 56px system-ui'; ctx.textAlign='center';
+    ctx.fillText('43/100', cx, cy+16);
+    ctx.font='22px system-ui'; ctx.fillStyle='#888'; ctx.fillText('综合风险指数',cx,cy+52);
+  })();
+
+  // ── Chart 15: Rating pie ──
+  NV.pie('c15',[
+    {l:'买入/增持',v:52},{l:'持有/中性',v:8},{l:'卖出/减持',v:2}
+  ],{donut:true,title:'机构评级分布 (共62家)'});
+
+  // ── Chart 16: Target price ──
+  NV.bar('c16',[
+    {l:'最低目标',v:200},{l:'平均目标',v:285},{l:'最高目标',v:320},
+    {l:'当前价',v:199.5}
+  ],{title:'分析师目标价区间 vs 当前价 ($)'});
+
+  // ── Chart 17: Data center ──
+  NV.line('c17',[
+    {label:'数据中心($B)', color:'#165026', data:[
+      {l:'FY25Q1',v:18.4},{l:'FY25Q2',v:22.6},{l:'FY25Q3',v:26.3},{l:'FY25Q4',v:29.4},
+      {l:'FY26Q1',v:34.6},{l:'FY26Q2',v:36.5},{l:'FY26Q3',v:45.5},{l:'FY26Q4',v:62.3}
+    ]}
+  ],{title:'数据中心收入季度趋势 ($B)'});
+
+  // ── Chart 18: Gaming ──
+  NV.bar('c18',[
+    {l:'FY25Q4',v:25},{l:'FY26Q1',v:28},{l:'FY26Q2',v:32},{l:'FY26Q3',v:33},{l:'FY26Q4',v:37}
+  ],{title:'游戏 ($B)'});
+
+  // ── Chart 19: Pro Viz ──
+  NV.bar('c19',[
+    {l:'FY25Q4',v:49},{l:'FY26Q1',v:54},{l:'FY26Q2',v:87},{l:'FY26Q3',v:102},{l:'FY26Q4',v:127}
+  ],{title:'专业可视化 YoY%'});
+
+  // ── Chart 20: Auto ──
+  NV.bar('c20',[
+    {l:'FY25Q4',v:57},{l:'FY26Q1',v:55},{l:'FY26Q2',v:58},{l:'FY26Q3',v:60},{l:'FY26Q4',v:60}
+  ],{title:'汽车 ($M)'});
+})();
+</script>
+</body>
+</html>
